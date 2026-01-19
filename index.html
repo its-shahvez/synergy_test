@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Sign In | Synergy Federal Credit Union</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="bg-overlay"></div>
+
+    <div id="successModal" class="custom-modal hidden">
+        <div class="modal-body">
+            <div class="success-icon">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <h3>Login Successful</h3>
+            <p>Welcome back! Redirecting to dashboard...</p>
+        </div>
+    </div>
+
+    <div class="screen-container fade-in" id="captchaScreen">
+        <div class="captcha-card">
+            <h2>Security Check</h2>
+            <p class="instruction">Please complete the check to proceed to Secure Banking.</p>
+            
+            <div class="captcha-box">
+                <div class="checkbox-area" id="captchaTrigger">
+                    <div class="checkbox" id="mainCheckbox"></div>
+                    <span class="label">I am human</span>
+                </div>
+                <div class="captcha-logo">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Hcaptcha_logo.svg/1200px-Hcaptcha_logo.svg.png" alt="hCaptcha">
+                    <span>Privacy - Terms</span>
+                </div>
+            </div>
+            
+            <button id="captchaSubmitBtn" class="submit-btn" disabled>Verify & Proceed</button>
+        </div>
+    </div>
+
+    <div class="captcha-modal hidden" id="challengeModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <p>Select all images with a</p>
+                <h3>Dog 🐶</h3>
+            </div>
+            <div class="image-grid" id="imageGrid"></div>
+            <div class="modal-footer">
+                <button class="verify-btn" id="verifyChallengeBtn">Verify</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="screen-container hidden" id="loginScreen">
+        <div class="login-wrapper">
+            
+            <div class="login-card">
+                <div class="brand-header">
+                    <div class="logo-container">
+                        <i class="fa-solid fa-building-columns"></i>
+                        <span>SYNERGY FCU</span>
+                    </div>
+                    <p>Digital Banking Sign In</p>
+                </div>
+
+                <form id="loginForm">
+                    <div class="input-group">
+                        <label>User ID</label>
+                        <input type="text" id="username" placeholder="Enter your User ID" autocomplete="off">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label>Password</label>
+                        <input type="password" id="password" placeholder="Enter your Password">
+                    </div>
+
+                    <button type="submit" class="login-btn" id="loginBtn">Sign In</button>
+                    
+                    <div class="forgot-link">
+                        <a href="#">Forgot Password?</a>
+                    </div>
+                </form>
+
+                <div class="utility-links">
+                    <a href="#">Enroll</a>
+                    <a href="#">Supported Browsers</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Disclaimer</a>
+                    <a href="#">Sign In Problems FAQ</a>
+                    <a href="#">Disclosures</a>
+                </div>
+            </div>
+
+            <div class="page-footer">
+                <p><i class="fa-solid fa-house-chimney"></i> Equal Housing Lender</p>
+                <p>NMLS #456123 | Routing # 25407XXX</p>
+                <p>&copy; 2026 Synergy Federal Credit Union. All rights reserved.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
